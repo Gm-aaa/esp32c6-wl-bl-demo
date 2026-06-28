@@ -1,0 +1,6 @@
+{
+  "_说明": "复制本文件为 ci/config.json 并填入你自己的 AppID。AppID 在 mp.weixin.qq.com 注册小程序后获得。",
+  "appid": "wxXXXXXXXXXXXXXXXX",
+  "version": "1.0.0",
+  "robot": 1
+}

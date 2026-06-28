@@ -1,0 +1,67 @@
+.container {
+  padding: 32rpx;
+}
+
+/* 状态横幅 */
+.status {
+  border-radius: 16rpx;
+  padding: 36rpx 28rpx;
+  color: #fff;
+  font-size: 34rpx;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+}
+
+.hint {
+  margin-top: 24rpx;
+  color: #8a9099;
+  font-size: 26rpx;
+  text-align: center;
+}
+
+/* 设备项 */
+.device {
+  margin-top: 20rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 28rpx;
+}
+.device:active { background: #eef3fb; }
+.dev-name { font-size: 32rpx; font-weight: 600; }
+.dev-sub { margin-top: 8rpx; font-size: 24rpx; color: #9aa0a6; }
+
+/* 凭据卡片 */
+.card {
+  margin-top: 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 32rpx;
+}
+.dev-title { font-size: 30rpx; font-weight: 600; margin-bottom: 16rpx; }
+.field { margin-top: 24rpx; }
+.label { font-size: 26rpx; color: #6b7280; }
+.input {
+  margin-top: 12rpx;
+  border: 1rpx solid #dfe3e8;
+  border-radius: 10rpx;
+  padding: 22rpx;
+  font-size: 30rpx;
+}
+.row { display: flex; gap: 20rpx; margin-top: 20rpx; }
+.row .btn { flex: 1; margin-top: 0; }
+
+/* 日志 */
+.logs {
+  margin-top: 40rpx;
+  background: #0f1419;
+  border-radius: 12rpx;
+  padding: 24rpx;
+}
+.log-title { color: #7aa2f7; font-size: 24rpx; margin-bottom: 12rpx; }
+.log {
+  color: #b9c0cc;
+  font-size: 22rpx;
+  line-height: 1.7;
+  font-family: monospace;
+}

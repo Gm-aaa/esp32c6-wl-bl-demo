@@ -1,0 +1,53 @@
+<view class="container">
+
+  <!-- 状态横幅：颜色/文案由固件 FF04 状态码驱动 -->
+  <view class="status" style="background:{{statusColor}}">{{statusText}}</view>
+
+  <!-- 未连接：扫描 + 设备列表 -->
+  <block wx:if="{{!connected}}">
+    <button class="btn primary" bindtap="onScanTap" loading="{{connecting}}" disabled="{{connecting}}">
+      {{scanning ? '扫描中…点此停止' : '扫描设备'}}
+    </button>
+
+    <view class="hint" wx:if="{{scanning && devices.length === 0}}">
+      正在搜索 {{deviceNamePrefix}}…请确保设备已上电（RGB 蓝色慢闪 = 广播中）
+    </view>
+
+    <view class="device" wx:for="{{devices}}" wx:key="deviceId"
+          bindtap="onConnectTap" data-id="{{item.deviceId}}">
+      <view class="dev-name">{{item.name}}</view>
+      <view class="dev-sub">{{item.deviceId}} · {{item.RSSI}}dBm</view>
+    </view>
+  </block>
+
+  <!-- 已连接：填写凭据 -->
+  <block wx:else>
+    <view class="card">
+      <view class="dev-title">已连接：{{deviceName}}</view>
+
+      <view class="field">
+        <text class="label">Wi-Fi 名称（仅支持 2.4GHz）</text>
+        <input class="input" placeholder="SSID" value="{{ssid}}" bindinput="onSsidInput" maxlength="32" />
+      </view>
+
+      <view class="field">
+        <text class="label">Wi-Fi 密码</text>
+        <input class="input" placeholder="密码" password value="{{password}}" bindinput="onPwdInput" maxlength="63" />
+      </view>
+
+      <button class="btn primary" bindtap="onProvisionTap" disabled="{{!ssid}}">开始配网</button>
+
+      <view class="row">
+        <button class="btn ghost" bindtap="onResetTap">重新配置</button>
+        <button class="btn ghost" bindtap="onDisconnectTap">断开</button>
+      </view>
+    </view>
+  </block>
+
+  <!-- 调试日志 -->
+  <view class="logs" wx:if="{{logs.length}}">
+    <view class="log-title">日志</view>
+    <view class="log" wx:for="{{logs}}" wx:key="*this">{{item}}</view>
+  </view>
+
+</view>

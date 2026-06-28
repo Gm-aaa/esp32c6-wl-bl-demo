@@ -1,0 +1,14 @@
+{
+  "name": "esp32c6-ble-prov-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ESP32-C6 BLE 配网微信小程序（用 miniprogram-ci 命令行预览/上传，无需开发者工具 GUI）",
+  "scripts": {
+    "preview": "node ci/preview.js",
+    "upload": "node ci/upload.js"
+  },
+  "devDependencies": {
+    "less": "4.1.3",
+    "miniprogram-ci": "^1.9.11"
+  }
+}

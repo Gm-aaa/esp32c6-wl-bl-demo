@@ -1,0 +1,21 @@
+{
+  "description": "ESP32-C6 BLE 配网小程序（搭配 esp32c6-wl-bl-demo 固件）",
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "newFeature": true,
+    "bigPackageSizeSupport": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "latest",
+  "appid": "wxadcd186ef839e067",
+  "projectname": "esp32c6-ble-prov",
+  "condition": {}
+}

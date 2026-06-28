@@ -1,0 +1,45 @@
+[package]
+name = "esp32c6-wl-bl-demo"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# --- esp-hal 生态（全部锁定 esp-hal 1.0 兼容线）---
+esp-hal = { version = "1.0.0", features = ["esp32c6", "unstable"] }
+# esp-rtos：抢占式 RTOS，承载 embassy 执行器，并为 esp-radio 提供调度驱动
+esp-rtos = { version = "0.2.0", features = ["esp32c6", "embassy", "esp-radio"] }
+# esp-radio：Wi-Fi + BLE 协议栈（即旧 esp-wifi 改名后版本），coex 开启二者共存
+esp-radio = { version = "0.17.0", features = ["esp32c6", "wifi", "ble", "coex", "unstable"] }
+esp-alloc = "0.9.0"
+esp-backtrace = { version = "0.15.0", features = ["esp32c6", "panic-handler", "println"] }
+esp-println = { version = "0.13.0", features = ["esp32c6", "log"] }
+esp-bootloader-esp-idf = { version = "0.4.0", features = ["esp32c6"] }
+
+# --- 板载 WS2812 RGB 灯 ---
+esp-hal-smartled = { version = "0.17.0", features = ["esp32c6"] }
+smart-leds = "0.4.0"
+
+# --- embassy 异步运行时 ---
+embassy-executor = "0.9.1"
+embassy-time = "0.5.0"
+embassy-sync = "0.7"
+embassy-futures = "0.1"
+embassy-net = { version = "0.7.0", features = ["dhcpv4", "dhcpv4-hostname", "medium-ethernet", "tcp", "udp"] }
+
+# --- BLE 主机协议栈 ---
+trouble-host = { version = "0.5.1", features = ["default-packet-pool-mtu-255", "derive"] }
+
+# --- 工具库 ---
+static_cell = "2.1"
+heapless = "0.8"
+log = "0.4"
+
+# Wi-Fi/BLE 协议栈对时序敏感，需开启优化；性能优先用 opt-level = 3。
+[profile.dev]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+debug = true

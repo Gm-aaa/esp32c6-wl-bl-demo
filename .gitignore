@@ -1,0 +1,10 @@
+# Rust 构建产物
+/target
+
+# 微信小程序
+miniprogram-prov/node_modules/
+
+# 敏感信息：绝不提交（上传密钥、含 AppID 的私有配置、二维码）
+miniprogram-prov/ci/config.json
+miniprogram-prov/ci/private.key
+miniprogram-prov/ci/*.png

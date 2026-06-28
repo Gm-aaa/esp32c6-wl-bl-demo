@@ -1,0 +1,9 @@
+[target.riscv32imac-unknown-none-elf]
+runner = "cargo espflash flash --monitor --port /dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_F0:F5:BD:02:DC:3C-if00"
+
+[build]
+target = "riscv32imac-unknown-none-elf"
+rustflags = [
+    "-C", "link-arg=-Tlinkall.x",
+    "-C", "force-frame-pointers",
+]
